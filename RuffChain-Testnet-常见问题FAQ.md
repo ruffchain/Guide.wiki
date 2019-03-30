@@ -81,11 +81,11 @@ Gas是RuffChain Testnet上转账、发行Token、合约操作的基础单位，G
 
 1.测试发现bug，如何提交bug？
 
-请在https://github.com/ruffchain/ChainNode/issues提交
+请在https://github.com/ruffchain/ChainNode/issues 提交
 
 2.如何反馈期望产品feature？
 
-请在https://github.com/ruffchain/ChainNode/issues提交
+请在https://github.com/ruffchain/ChainNode/issues 提交
 
 3.项目目前开源了吗？
 
