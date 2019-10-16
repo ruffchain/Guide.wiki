@@ -1,3 +1,5 @@
+#### Ruffchain  智能合约操作指南v2.1
+
 DApp 的全称是 Decentralized Application ，是去中心化应用的中文缩写。DApp是基于区块链底层开发平台建立的，可以理解为是升级版的App。Ruffchain是支持 js 的区块链开发平台，Ruffchain节点内置RuffVM运行 js 智能合约。
 
 目前提供对链操作API包括：
@@ -16,37 +18,37 @@ DApp 的全称是 Decentralized Application ，是去中心化应用的中文缩
 启动Shepherd CLI后，运行
 
 ```
-setusercode path_to_index.js fee
+setUserCode path_to_index.js fee
 Example:
-$ setusercode /tmp/index.js 0.15
+$ setUserCode /tmp/index.js 1.5
 ```
 
 部署成功后，Dapp地址即为部署账号地址。
 
 注：
 
-1）当设定fee＜实际花销fee，则交易失败，消耗的Gasfee归矿工所有。发起方设定Gasfee≥实际花销Gasfee，则没用掉的Gasfee会退回给交易发起方，依然按原价兑换成SYS返还。
+1）当设定fee＜实际花销fee，则交易失败，消耗的Gasfee归矿工所有。发起方设定Gasfee≥实际花销Gasfee，则没用掉的Gasfee会退回给交易发起方，依然按原价兑换成RUFF返还。
 
-2）fee计算公式：0.002SYS+（18✖️204✖️字节数）/1e9 SYS
+2）fee计算公式：0.2RUFF+（100✖️18✖️204✖️字节数）/1e9 RUFF
 
 **调用合约**
 
 ```
-runusermethod DAppaddress amount fee action params
+runUserMethod DAppaddress amount fee action params
 Example:
-$ runusermethod 16FRb5uaPytUBQx15RUBthz7wgViHokzEy 100 0.002 doTransfer 100
+$ runUserMethod 16FRb5uaPytUBQx15RUBthz7wgViHokzEy 100 0.2 doTransfer 100
 ```
 
 注：
 
-1）当设定fee＜实际花销fee，则交易失败，消耗的Gasfee归矿工所有。发起方设定Gasfee≥实际花销Gasfee，则没用掉的Gasfee会退回给交易发起方，依然按原价兑换成SYS返还。
+1）当设定fee＜实际花销fee，则交易失败，消耗的Gasfee归矿工所有。发起方设定Gasfee≥实际花销Gasfee，则没用掉的Gasfee会退回给交易发起方，依然按原价兑换成RUFF返还。
 
-2）fee计算公式如下：0.001SYS（初始费用）+API调用费用
+2）fee计算公式如下：0.1RUFF（初始费用）+API调用费用
 
-- 系统币转账 bcTransfer: 0.001SYS
-- 创建数据库 bcDBCreate: 0.001SYS
-- 数据库增删改操作 bcDBSet: 0.000012SYS * 字节数
-- 数据库内部查询 bcDBGet:  0.000012SYS
+- 系统币转账 bcTransfer: 0.1RUFF
+- 创建数据库 bcDBCreate: 0.1RUFF
+- 数据库增删改操作 bcDBSet: 0.0012RUFF ✖️字节数
+- 数据库内部查询 bcDBGet:  0.0012RUFF
 
 **查询合约**
 
@@ -72,13 +74,13 @@ npm run build
 
 
 // 导入秘钥、配置节点IP和端口，启动 CLI
-./rfccli --secret xxxxxx(私钥) --host 40.73.1.241 --port 18089
+./rfccli --secret xxxxxx(私钥) --host 45.33.32.138 --port 18089
 
 // 部署示例合约
-setusercode /tmp/index.js 0.15
+setUserCode /tmp/index.js 1.5
 
 // 调用合约
-runusermethod 1EYLLvMtXGeiBJ7AZ6KJRP2BdAQ2Bof79 10 0.002 doTransfer 10
+runUserMethod 1EYLLvMtXGeiBJ7AZ6KJRP2BdAQ2Bof79 10 0.2 doTransfer 10
 
 // 查询合约
 getUserCode 1EYLLvMtXGeiBJ7AZ6KJRP2BdAQ2Bof79
@@ -108,4 +110,4 @@ Js。
 解决方案：
 
 - mac用户将gitclone指令复制到cmd后系统会自动下载xcode，下载完成后可在cmd中执行指令
-- windows用户需到https://gitforwindows.org/ 下载gitbash，在gitbash客户端执行gitclone指令
+- windows用户需到https://gitforwindows.org/下载gitbash，在gitbash客户端执行gitclone指令
