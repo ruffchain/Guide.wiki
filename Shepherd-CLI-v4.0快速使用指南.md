@@ -1,4 +1,5 @@
-**注意：在阅读本指南前，请在Ruffchain区块链浏览器申请免费测试账号并获取免费的测试币。**
+## Shepherd CLI v4.0快速使用指南
+
 
 ## 安装
 
@@ -20,9 +21,9 @@ Shepherd CLI支持常用的操作系统，比如 Mac OSX，Linux 和Windows。
 git clone https://github.com/ruffchain/Shepherd.git
 ```
 
-**2.安装运行环境（Node8.11.2）**
+**2.安装运行环境（Node 8.11.2）**
 
-若已安装Node8.11.2版本，则此步可跳过。
+若已安装Node 8.11.2版本，则此步可跳过。
 
 Mac、Linux系统：
 
@@ -104,13 +105,13 @@ password ›
 导入Keystore、配置连接的节点IP和端口：
 
 ```
-./rfccli --keyStore xxxxxx(Keystore路径) --host 40.73.1.241 --port 18089 
+./rfccli --keyStore xxxxxx(Keystore路径) --host 45.33.32.138 --port 18089 
 ```
 
-注意：默认关闭debug模式，增加命令行参数-v|–verbose可打开debug模式，查看发包信息：
+注意：默认关闭debug模式，增加命令行参数-v|––verbose可打开debug模式，查看发包信息：
 
 ```
-./rfccli --keyStore xxxxxx(Keystore路径) --host 40.73.1.241 --port 18089 -v
+./rfccli --keyStore xxxxxx(Keystore路径) --host 45.33.32.138 --port 18089 -v
 ```
 
 ### 解锁Keystore
@@ -205,42 +206,42 @@ unlock 0 //默认不锁定
 
 **转账**
 
-- 系统SYS测试币转账，fee请设置为≥0.001
+- 系统RUFF测试币转账，fee请设置为≥0.1
 
   ```
   transferTo address amount fee
   Example:
-  $ transferTo 16ZJ7mRgkWf4bMmQFoyLkqW8eUCA5JqTHg 1000 0.001
+  $ transferTo 16ZJ7mRgkWf4bMmQFoyLkqW8eUCA5JqTHg 1000 0.1
   ```
 
 **冻结**
 
-- 冻结SYS获取投票权，冻结后3天才可解冻，再次冻结SYS后所得票数将自动追加给当前已投节点。fee请设置为≥0.001
+- 冻结RUFF获取投票权，冻结后3天才可解冻，再次冻结RUFF后所得票数将自动追加给当前已投节点。fee请设置为≥0.1
 
   ```
   freeze amount fee
   Example:
-  $ freeze 1000 0.001
+  $ freeze 1000 0.1
   ```
 
 **投票**
 
-- 向候选节点列表投票，最多能向7个候选节点投票，每个候选节点会获得等量的投票权，fee请设置为≥0.001
+- 向候选节点列表投票，最多能向7个候选节点投票，每个候选节点会获得等量的投票权，fee请设置为≥0.1
 
   ```
   vote  [{"candidate address1","candidate address2"}] fee
   Example:
-  vote ["13dhmGDEuaoV7QvwbTm4gC6fx7CCRM7VkY","1Bbruv7E4nP62ZD4cJqxiGrUD43psK5E2J"] 0.001
+  vote ["13dhmGDEuaoV7QvwbTm4gC6fx7CCRM7VkY","1Bbruv7E4nP62ZD4cJqxiGrUD43psK5E2J"] 0.1
   ```
 
 **解冻**
 
-- 解冻部分/全部SYS，解冻后相应已投票数将被自动撤销。
+- 解冻部分/全部RUFF，解冻后相应已投票数将被自动撤销。
 
   ```
   unfreeze amount fee
   Example:
-  $ unfreeze 1000 0.001
+  $ unfreeze 1000 0.1
   ```
 
 **查询所有候选节点得票数**
@@ -261,7 +262,7 @@ unlock 0 //默认不锁定
 
 **查询冻结情况**
 
-- 查询该账户地址冻结SYS数量和可解冻时间
+- 查询该账户地址冻结RUFF数量和可解冻时间
 
   ```
   getstake
@@ -269,14 +270,14 @@ unlock 0 //默认不锁定
 
 **创建普通Token**
 
-- 创建普通Token，precision请设置为0~9，fee请设置为≥0.001
+- 创建普通Token，precision请设置为0~9，fee请设置为≥0.1
 
   Token名称不分大小写，长度3~12，只能使用字母和数字，不能使用超过3个数字
   
   ```
   createtoken tokenname [{"address":"","amount":""}] precision fee
   Example:
-  $ createtoken token2 [{"address":"1EYLLvMtXGeiBJ7AZ6KJRP2BdAQ2Bof79","amount":"10000"}] 9 0.001
+  $ createtoken token2 [{"address":"1EYLLvMtXGeiBJ7AZ6KJRP2BdAQ2Bof79","amount":"10000"}] 9 0.1
   ```
 
 **查询普通Token余额**
@@ -291,17 +292,17 @@ unlock 0 //默认不锁定
 
 **普通Token转账**
 
-- 已创建Token转账，fee请设置为≥0.001
+- 已创建Token转账，fee请设置为≥0.1
 
   ```
   transferTokenTo tokenname address amount fee
   Example:
-  $ transferTokenTo token2 16ZJ7mRgkWf4bMmQFoyLkqW8eUCA5JqTHg 1000 0.001
+  $ transferTokenTo token2 16ZJ7mRgkWf4bMmQFoyLkqW8eUCA5JqTHg 1000 0.1
   ```
 
 **创建智能Token**
 
-- 创建智能Token，0＜facor≤1，fee请设置为≥0.001，支持发行锁仓（可设置lock_amount和time_expiration，若无锁仓需求，可不填）
+- 创建智能Token，0＜facor≤1，fee请设置为≥0.1，支持发行锁仓（可设置lock_amount和time_expiration，若无锁仓需求，可不填）
 
   ```
   createbancortoken tokenname [{"address":"","amount":"", "lock_amount":"","time_expiration":""},{"address":"","amount":"", "lock_amount":"","time_expiration":""}] facor nonliquidity cost fee
@@ -321,34 +322,34 @@ unlock 0 //默认不锁定
 
 **购买智能Token**
 
-- 通过SYS测试币购买已创建的智能Token，fee请设置为≥0.001
+- 通过RUFF测试币购买已创建的智能Token，fee请设置为≥0.1
 
   ```
   buyBancorToken tokenname cost fee
   Example:
-  $ buyBancorToken token2 100 0.001
+  $ buyBancorToken token2 100 0.1
   ```
 
 **出售智能Token**
 
-- 出售已有的智能Token换回SYS测试币，fee请设置为≥0.001
+- 出售已有的智能Token换回RUFF测试币，fee请设置为≥0.1
 
   ```
   sellBancorToken tokenname amount fee
   Example:
-  $ sellBancorToken token2 100 0.001
+  $ sellBancorToken token2 100 0.1
   ```
 
 **智能Token空投**
 
-- 智能Token创建者可最多向200个address进行智能Token空投，fee请设置为≥0.001
+- 智能Token创建者可最多向50个address进行智能Token空投，fee请设置为≥0.1
 
   ```
-  transferBancorTokenToMulti tokenname [{"address":"","amount":"" }] 0.001   //通过读取设置的参数执行空投指令
+  transferBancorTokenToMulti tokenname [{"address":"","amount":"" }] 0.1   //通过读取设置的参数执行空投指令
   Example:
-  $ transferBancorTokenToMulti token2  [{"address":"16ZJ7mRgkWf4bMmQFoyLkqW8eUCA5JqTHg","amount":"10000"},{"address":"1EYLLvMtXGeiBJ7AZ6KJRP2BdAQ2Bof79","amount":"100"}] 0.001
+  $ transferBancorTokenToMulti token2  [{"address":"16ZJ7mRgkWf4bMmQFoyLkqW8eUCA5JqTHg","amount":"10000"},{"address":"1EYLLvMtXGeiBJ7AZ6KJRP2BdAQ2Bof79","amount":"100"}] 0.1
   
-  transferBancorTokenToMulti tokenname airdrop.json 0.001   //通过读取wallet目录下的airdrop.json文件执行空投指令
+  transferBancorTokenToMulti tokenname airdrop.json 0.1   //通过读取wallet目录下的airdrop.json文件执行空投指令
   airdrop.json：
   [{
     "address": "",
@@ -360,7 +361,7 @@ unlock 0 //默认不锁定
      }
    ]
   Example：
-   $ transferBancorTokenToMulti tokenname airdrop.json 0.001
+   $ transferBancorTokenToMulti tokenname airdrop.json 0.1
     [{
     "address": "159ueJXY2cBK78pjrsJXwhPGsWfJTJeik1",
     "amount": "10"
@@ -393,37 +394,37 @@ unlock 0 //默认不锁定
 
 **智能Token转账**
 
-- 已创建Token转账，fee请设置为≥0.001
+- 已创建Token转账，fee请设置为≥0.1
 
   ```
   transferBancorTokenTo tokenname address amount fee
   Example:
-  $ transferBancorTokenTo token2 16ZJ7mRgkWf4bMmQFoyLkqW8eUCA5JqTHg 1000 0.001
+  $ transferBancorTokenTo token2 16ZJ7mRgkWf4bMmQFoyLkqW8eUCA5JqTHg 1000 0.1
   ```
 
 **部署合约**
 
-- 部署js合约，fee请设置为≥0.002SYS+（18✖️204✖️字节数）/1e9 SYS
+- 部署js合约，fee请设置为≥0.2RUFF+（100✖️18✖️204✖️字节数）/1e9 RUFF
 
   ```
   setusercode path_to_index.js fee
   Example:
-  $ setusercode /tmp/index.js 0.15
+  $ setusercode /tmp/index.js 15
   ```
 
 **调用合约**
 
-- 调用已部署的合约，fee请设置为≥0.001SYS（初始费用）+API调用费用
+- 调用已部署的合约，fee请设置为≥0.1RUFF（初始费用）+API调用费用
 
-  - 系统币转账 bcTransfer: 0.001SYS
-  - 创建数据库 bcDBCreate: 0.001SYS
-  - 数据库增删改操作 bcDBSet: 0.000012SYS * 字节数
-  - 数据库内部查询 bcDBGet:  0.000012SYS
+  - 系统币转账 bcTransfer: 0.1RUFF
+  - 创建数据库 bcDBCreate: 0.1RUFF
+  - 数据库增删改操作 bcDBSet: 0.0012RUFF * 字节数
+  - 数据库内部查询 bcDBGet:  0.0012RUFF
   
   ```
   runusermethod DAppaddress amount fee action params
   Example:
-  $ runusermethod 16FRb5uaPytUBQx15RUBthz7wgViHokzEy 0 0.002 doTransfer 100
+  $ runusermethod 16FRb5uaPytUBQx15RUBthz7wgViHokzEy 0 0.2 doTransfer 100
   ```
 
 **查询合约**
@@ -444,6 +445,52 @@ unlock 0 //默认不锁定
   $ getusertable 113XZcoRGHgWj3iywi1Lc6jGvp2mzG1RTo IotDemo state
   ```
 
+**查询节点信息**
+
+- 查询节点信息
+
+  ```
+  getNodeInfo
+  ```
+
+- 查询节点p2p网络连接信息
+
+  ```
+  getNodeInfo
+  ```
+
+- 查询节点处理块/交易的信息
+
+  ```
+  getProcessInfo
+  ```
+
+- 查询节点对p2p网络，块同步，交易同步，RPC请求处理的贡献
+
+  ```
+  getContribInfo
+  ```
+
+**BP注册**
+
+- 在账户余额＞300万RUFF时且已部署BP节点docker时才可成功执行该指令
+
+  ```
+  register amount name ip url location fee
+  Example:
+  $ register 3000000 node-test 10.23.23.103 http://bigboss.com Shanghai 0.1
+  ```
+
+**BP注销**
+
+- BP注册成功3个月后才可成功执行该指令
+
+  ```
+  unregister address fee
+  Example:
+  $ unregister 154bdF5WH3FXGo4v24F4dYwXnR8br8rc2r 0.1
+  ```
+
 **帮助**
 
 - 查看以下指令格式和示例：getBalance、getBlock、getReceipt、getNonce、transferTo、createToken、transferTokenTo、getTokenBalance、createBancorToken 、buyBancorToken 、sellBancorToken、freeze、vote、unfreeze、setusercode、runusermethod
@@ -454,7 +501,7 @@ unlock 0 //默认不锁定
   $ help getReceipt
   ```
 
-#### 退出CLI
+### 退出CLI
 
 输入以下任一command均可退出
 
@@ -466,11 +513,11 @@ unlock 0 //默认不锁定
   q    
 ```
 
-#### 示例
+### 示例
 
 ```
 // 导入秘钥、配置节点IP和端口，启动 CLI
-./rfccli --secret xxxxxx(私钥) --host 40.73.1.241 --port 18089
+./rfccli --keyStore test1.json --host 45.33.32.138 --port 18089
 
 // 获取默认地址余额
 getBalance
@@ -478,7 +525,7 @@ getBalance
 // 创建新地址
 createKey
 
-// 向上一步创建的地址转1000个测试币，同时花费0.1个测试币作为矿工奖励
+// 向上一步创建的地址转1000个RUFF，同时花费0.1个RUFF作为矿工奖励
 transferTo adress 1000 0.1
 
 // 查询当前地址余额
@@ -516,24 +563,10 @@ getReceipt txhash
 - 方案1：系统首次安装nvm后执行指令source ~/.nvm/nvm.sh
 - 方案2：https://nodejs.org/download/release/v8.11.2/  下载系统对应版本安装包  
 
-3.安装npm提示失败？
-
-原因：系统node默认版本不是8.11.2版本。
-
-解决方案：
-
-执行指令，将系统node默认版本设置为8.11.2版本
-
-```
-nvm alias default 8.11.2
-```
-
-4.CLI执行getbalance等指令出现wrong result、null？
+3.CLI执行getbalance等指令出现wrong result、null？
 
 原因：peer节点出现故障
 
 解决方案：切换另外其他的Peer节点
-
-
 
 
